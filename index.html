@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Violeta · Roadmap 30 días TuCuentaOnly</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --c1:#d7b3cd; --c2:#ffb997; --c3:#89547a;
+  --ink:#2b1f28; --muted:#7a6b74; --bg:#faf6f8; --card:#ffffff; --line:#eee0e8;
+  --shadow:0 8px 24px rgba(137,84,122,0.10);
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Montserrat',sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;}
+
+#gate{position:fixed;inset:0;z-index:999;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(135deg,var(--c3),var(--c1));padding:24px;}
+#gate .box{background:#fff;border-radius:18px;padding:40px 32px;max-width:380px;width:100%;
+  box-shadow:0 20px 60px rgba(0,0,0,0.25);text-align:center;}
+#gate h1{font-size:1.3rem;margin-bottom:6px;color:var(--c3);}
+#gate p{color:var(--muted);font-size:0.9rem;margin-bottom:20px;}
+#gate input{width:100%;padding:12px 14px;border:2px solid var(--line);border-radius:10px;
+  font-family:inherit;font-size:1rem;margin-bottom:12px;text-align:center;}
+#gate input:focus{outline:none;border-color:var(--c3);}
+#gate button{width:100%;padding:12px;border:none;border-radius:10px;background:var(--c3);color:#fff;
+  font-weight:700;font-size:0.95rem;cursor:pointer;}
+#gate .err{color:#e0637a;font-size:0.82rem;margin-top:10px;display:none;}
+
+#app{display:none;}
+#app.show{display:block;}
+
+.topbar{position:sticky;top:0;z-index:50;background:linear-gradient(90deg,var(--c3),var(--c1));
+  color:#fff;padding:16px 20px;text-align:center;box-shadow:var(--shadow);}
+.topbar b{display:block;font-size:1rem;letter-spacing:0.5px;}
+.topbar small{font-size:0.72rem;opacity:0.85;letter-spacing:1px;}
+
+.wrap{max-width:900px;margin:0 auto;padding:24px 18px 60px;}
+
+.progress-wrap{background:#fff;border-radius:14px;padding:16px 18px;box-shadow:var(--shadow);margin-bottom:24px;}
+.progress-wrap .top{display:flex;justify-content:space-between;font-size:0.85rem;color:var(--muted);margin-bottom:8px;}
+.progress-bar{height:10px;border-radius:6px;background:var(--line);overflow:hidden;}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--c2),var(--c3));width:0%;transition:width .3s;}
+
+.week-tabs{display:flex;gap:8px;margin-bottom:20px;overflow-x:auto;padding-bottom:4px;}
+.week-tab{
+  flex-shrink:0;padding:10px 18px;border-radius:20px;background:#fff;border:1px solid var(--line);
+  font-weight:700;font-size:0.85rem;color:var(--muted);cursor:pointer;transition:all .15s;
+}
+.week-tab.active{background:var(--c3);color:#fff;border-color:var(--c3);}
+
+.week-panel{display:none;}
+.week-panel.active{display:block;}
+.week-title{color:var(--c3);font-size:1.1rem;font-weight:800;margin-bottom:4px;}
+.week-sub{color:var(--muted);font-size:0.87rem;margin-bottom:18px;}
+
+.day-card{background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:14px;box-shadow:var(--shadow);overflow:hidden;}
+.day-head{padding:14px 18px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;}
+.day-head .name{font-weight:700;color:var(--ink);font-size:0.95rem;}
+.day-head .name span{color:var(--c3);}
+.day-head .arrow{color:var(--muted);transition:transform .2s;}
+.day-card.open .arrow{transform:rotate(180deg);}
+.day-body{max-height:0;overflow:hidden;transition:max-height .3s ease;padding:0 18px;}
+.day-card.open .day-body{max-height:900px;padding:0 18px 16px;}
+
+.task{display:flex;align-items:flex-start;gap:10px;padding:8px 0;border-top:1px solid var(--line);}
+.task:first-child{border-top:none;}
+.task input[type=checkbox]{margin-top:3px;width:16px;height:16px;accent-color:var(--c3);cursor:pointer;flex-shrink:0;}
+.task label{font-size:0.88rem;line-height:1.5;cursor:pointer;}
+.task.done label{text-decoration:line-through;color:var(--muted);}
+
+.script-box{background:#fbeef4;border-left:4px solid var(--c1);border-radius:0 10px 10px 0;padding:12px 14px;margin:10px 0;font-size:0.85rem;position:relative;}
+.script-box .lang{font-size:0.68rem;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;color:var(--c3);margin-bottom:4px;}
+.script-box .txt{font-style:italic;color:#4a3745;}
+.copy-btn{
+  position:absolute;top:10px;right:10px;background:var(--c3);color:#fff;border:none;
+  border-radius:6px;padding:4px 9px;font-size:0.68rem;font-weight:700;cursor:pointer;
+}
+.copy-btn:hover{opacity:0.85;}
+
+footer{text-align:center;padding:26px 20px;color:var(--muted);font-size:0.78rem;}
+footer b{color:var(--c3);}
+</style>
+</head>
+<body>
+
+<div id="gate">
+  <div class="box">
+    <h1>Roadmap Violeta 🗓️</h1>
+    <p>Ingresá la contraseña que te compartió TuCuentaOnly</p>
+    <input type="password" id="pw" placeholder="Contraseña">
+    <button onclick="checkPw()">Entrar</button>
+    <div class="err" id="err">Contraseña incorrecta, probá de nuevo.</div>
+  </div>
+</div>
+
+<div id="app">
+  <div class="topbar">
+    <b>Roadmap 30 días</b>
+    <small>VIOLETA · @sweetviole · TUCUENTAONLY</small>
+  </div>
+
+  <div class="wrap">
+    <div class="progress-wrap">
+      <div class="top"><span>Tu progreso</span><span id="progressText">0 / 0 tareas</span></div>
+      <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+    </div>
+
+    <div class="week-tabs" id="weekTabs"></div>
+    <div id="weekPanels"></div>
+  </div>
+
+  <footer>Roadmap elaborado por <b>TuCuentaOnly</b> · guardá tu progreso, se recuerda en este navegador</footer>
+</div>
+
+<script>
+const PASSWORD = "Violeta2026";
+const AUTH_KEY = "violeta_review_auth_v1";
+const PROGRESS_KEY = "violeta_roadmap_progress_v1";
+
+function checkPw(){
+  const val = document.getElementById('pw').value;
+  if(val === PASSWORD){ localStorage.setItem(AUTH_KEY,"1"); unlock(); }
+  else{ document.getElementById('err').style.display='block'; }
+}
+document.getElementById('pw').addEventListener('keydown', e=>{ if(e.key==='Enter') checkPw(); });
+function unlock(){
+  document.getElementById('gate').style.display='none';
+  document.getElementById('app').classList.add('show');
+  build();
+}
+
+const DATA = [
+  {
+    label:"Semana 1",
+    title:"Orden y reactivación",
+    sub:"Arrancás desde adentro: bio, welcome, listas y bóveda ordenada. Sin esto, todo lo que hagas después vende peor.",
+    days:[
+      {name:"Día 1",tasks:[
+        "Subir 5 fotos nuevas a la bóveda (1/10 del lote de 50)",
+        "Actualizar bio con la versión nueva (foco en CTA al DM)",
+        "Armar el bundle de bienvenida (5-8 fotos + 1 video de la bóveda actual)",
+        "Reemplazar welcome message por la versión con bundle adjunto"
+      ], scripts:[{en:"Hi baby, welcome to my page 💋 I'm so happy you're here. I love getting to know my subscribers, tell me, what turns you on the most? 😏 I made you something special to start things off right 👇",es:"Hola bebé, bienvenido a mi página 💋 Estoy feliz de que estés acá. Me encanta conocer a mis suscriptores, contame, ¿qué es lo que más te prende? 😏 Te preparé algo especial para arrancar bien 👇"}]},
+      {name:"Día 2",tasks:[
+        "Subir 5 fotos nuevas a la bóveda (2/10)",
+        "Crear las 4 listas: Top Spenders, Nuevos sin convertir, Fantasmas, Today",
+        "Revisar tus 199 fans activos y ubicar a los que ya compraron algo en Top Spenders"
+      ]},
+      {name:"Día 3",tasks:[
+        "Subir 5 fotos nuevas a la bóveda (3/10)",
+        "Empezar a limpiar la bóveda: borrar spam y duplicados obvios",
+        "Crear carpetas: Lencería, Softcore, Explícito, Detrás de cámara"
+      ]},
+      {name:"Día 4",tasks:[
+        "Subir 5 fotos nuevas a la bóveda (4/10)",
+        "Terminar de organizar la bóveda en las carpetas nuevas",
+        "Marcar qué contenido ya usaste en masivos viejos (para no repetirlo)"
+      ]},
+      {name:"Día 5",tasks:[
+        "Subir 5 fotos nuevas a la bóveda (5/10, ya vas por la mitad del lote)",
+        "Responder personalmente a los últimos mensajes pendientes en tu inbox",
+        "Elegir 3 fans de tu lista de Top Spenders para retomar charla hoy"
+      ]},
+      {name:"Día 6",tasks:[
+        "Subir 5 fotos nuevas a la bóveda (6/10)",
+        "Primer bloque de masivo de la mañana (sin PPV, solo presencia)",
+        "Postear 1 contenido en el feed (reciclado de bóveda)"
+      ], scripts:[{en:"Good morning love 🌸 Thinking about you already... what are your plans today?",es:"Buenos días amor 🌸 Ya estaba pensando en vos... ¿qué planes tenés hoy?"}]},
+      {name:"Día 7",tasks:[
+        "Subir 5 fotos nuevas a la bóveda (7/10)",
+        "Revisar la semana: ¿cuántos fans respondieron a los masivos?"
+      ]}
+    ]
+  },
+  {
+    label:"Semana 2",
+    title:"Sistema de masivos + Reddit warm up",
+    sub:"Metés ritmo de venta real y arrancás Reddit en modo invisible: solo karma, cero promoción.",
+    days:[
+      {name:"Día 8",tasks:[
+        "Subir 5 fotos nuevas a la bóveda (8/10)",
+        "Mandar bloque mañana + bloque noche con PPV a las listas correspondientes",
+        "Crear la cuenta de Reddit si todavía no la usás activamente / empezar a comentar en subs SFW"
+      ], scripts:[{en:"I got a little naughty tonight thinking of you 😈 Want to see what I did? 🔒 $8",es:"Me puse un poco traviesa hoy pensando en vos 😈 ¿Querés ver qué hice? 🔒 $8"}]},
+      {name:"Día 9",tasks:[
+        "Subir 5 fotos nuevas a la bóveda (9/10)",
+        "Chat activo: priorizar responder antes que mandar más masivos",
+        "3 comentarios en subs SFW de Reddit (AskReddit, CasualConversation, NoStupidQuestions)"
+      ]},
+      {name:"Día 10",tasks:[
+        "Subir las últimas 5 fotos nuevas a la bóveda (10/10, lote de 50 completo)",
+        "Empezar el ciclo de feed: postear la foto nueva 1/50 individualmente (turno free)",
+        "Revisar lista de Nuevos sin convertir y mandarles el PPV de $5"
+      ]},
+      {name:"Día 11",tasks:["10 órdenes de drop collage (puente hasta activar Reddit)",
+        "Postear foto nueva 2/50 individualmente (turno free, cierra el par free/free)",
+        "Bloque mañana + noche de masivos",
+        "3 comentarios más en Reddit SFW"
+      ]},
+      {name:"Día 12",tasks:["10 órdenes de drop collage (puente hasta activar Reddit)",
+        "Postear foto nueva 3/50 individualmente (turno PPV)",
+        "Chat activo con Top Spenders, probar el primer escalón de la escalera de sexting ($8)"
+      ]},
+      {name:"Día 13",tasks:["10 órdenes de drop collage (puente hasta activar Reddit)",
+        "Postear foto nueva 4/50 individualmente (turno PPV, cierra el ciclo free/free/PPV/PPV)",
+        "Revisar quién no abrió ningún masivo en 2 semanas → pasa a Fantasmas"
+      ]},
+      {name:"Día 14",tasks:["10 órdenes de drop collage (puente hasta activar Reddit)",
+        "Publicar la campaña semanal (aparte del ciclo diario)",
+        "Revisar la semana: ¿algún PPV vendió? ¿cuántos comentarios lleva la cuenta de Reddit?",
+        "Ajustar precios si algo no está moviendo nada"
+      ]}
+    ]
+  },
+  {
+    label:"Semana 3",
+    title:"Consistencia",
+    sub:"Ya tenés el sistema armado, ahora se trata de sostenerlo sin saltear días.",
+    days:[
+      {name:"Día 15",tasks:["10 órdenes de drop collage (puente hasta activar Reddit)","Seguir el ciclo del feed: free, free, PPV, PPV (reiniciás con foto 5/50)","Bloque mañana + noche de masivos","3 comentarios en Reddit SFW"]},
+      {name:"Día 16",tasks:["10 órdenes de drop collage (puente hasta activar Reddit)","Postear foto del ciclo (según el turno que corresponda)","Chat activo, foco en Top Spenders con escalera de precios"]},
+      {name:"Día 17",tasks:["10 órdenes de drop collage (puente hasta activar Reddit)","Postear foto del ciclo (según el turno que corresponda)","Revisar lista de Fantasmas, un solo intento de reactivación"]},
+      {name:"Día 18",tasks:["10 órdenes de drop collage (puente hasta activar Reddit)","Postear foto del ciclo (según el turno que corresponda)","Bloque mañana + noche de masivos","Reddit: si ya terminó el reposo, evaluar primer post de karma en sub de rating/selfie SFW"]},
+      {name:"Día 19",tasks:["10 órdenes de drop collage (puente hasta activar Reddit)","Postear foto del ciclo (según el turno que corresponda)","Chat activo con nuevos suscriptores de la semana"]},
+      {name:"Día 20",tasks:["10 órdenes de drop collage (puente hasta activar Reddit)","Postear foto del ciclo (según el turno que corresponda)"]},
+      {name:"Día 21",tasks:["10 órdenes de drop collage (puente hasta activar Reddit)","Publicar la campaña semanal (aparte del ciclo diario)","Revisar la semana completa: ingresos vs semana 2, ajustar lo que no funcionó"]}
+    ]
+  },
+  {
+    label:"Semana 4",
+    title:"Evaluar y planificar contenido nuevo",
+    sub:"Con el sistema corriendo solo, este es el momento de mirar hacia adelante: producir contenido fresco.",
+    days:[
+      {name:"Día 22",tasks:["10 órdenes de drop collage (puente hasta activar Reddit)","Seguir el ciclo del feed: free, free, PPV, PPV","Bloque mañana + noche de masivos","Reddit: seguir warm up o primeros posts si ya terminó el reposo"]},
+      {name:"Día 23",tasks:["10 órdenes de drop collage (puente hasta activar Reddit)","Postear foto del ciclo (según el turno que corresponda)","Chat activo","Planificar una sesión de contenido nuevo (aunque sea corta) para tener material fresco"]},
+      {name:"Día 24",tasks:["10 órdenes de drop collage (puente hasta activar Reddit)","Postear foto del ciclo (según el turno que corresponda)"]},
+      {name:"Día 25",tasks:["10 órdenes de drop collage (puente hasta activar Reddit)","Postear foto del ciclo (según el turno que corresponda)","Bloque mañana + noche de masivos"]},
+      {name:"Día 26",tasks:["10 órdenes de drop collage (puente hasta activar Reddit)","Postear foto del ciclo si todavía queda del lote de 50","Sesión de contenido nuevo si pudiste coordinarla, subir a bóveda en carpeta separada 'Nuevo'"]},
+      {name:"Día 27",tasks:["10 órdenes de drop collage (puente hasta activar Reddit)","Postear en el feed con contenido nuevo si ya lo tenés, o el que quede del ciclo"]},
+      {name:"Día 28-30",tasks:["10 órdenes de drop collage (puente hasta activar Reddit)","Publicar la campaña semanal (aparte del ciclo diario)","Revisar mes completo: ingresos, apertura de masivos, estado de Reddit","Definir con Sol los ajustes para el próximo mes"]}
+    ]
+  }
+];
+
+function build(){
+  const tabsEl = document.getElementById('weekTabs');
+  const panelsEl = document.getElementById('weekPanels');
+  const progress = JSON.parse(localStorage.getItem(PROGRESS_KEY) || "{}");
+
+  DATA.forEach((week, wi)=>{
+    const tab = document.createElement('div');
+    tab.className = 'week-tab' + (wi===0 ? ' active' : '');
+    tab.textContent = week.label;
+    tab.onclick = ()=>{
+      document.querySelectorAll('.week-tab').forEach(t=>t.classList.remove('active'));
+      document.querySelectorAll('.week-panel').forEach(p=>p.classList.remove('active'));
+      tab.classList.add('active');
+      document.getElementById('panel-'+wi).classList.add('active');
+    };
+    tabsEl.appendChild(tab);
+
+    const panel = document.createElement('div');
+    panel.className = 'week-panel' + (wi===0 ? ' active' : '');
+    panel.id = 'panel-'+wi;
+
+    let daysHtml = `<div class="week-title">${week.title}</div><div class="week-sub">${week.sub}</div>`;
+    week.days.forEach((day, di)=>{
+      const dayId = `w${wi}d${di}`;
+      let tasksHtml = '';
+      day.tasks.forEach((t, ti)=>{
+        const taskId = `${dayId}t${ti}`;
+        const checked = progress[taskId] ? 'checked' : '';
+        const doneClass = progress[taskId] ? 'done' : '';
+        tasksHtml += `<div class="task ${doneClass}" data-id="${taskId}">
+          <input type="checkbox" id="${taskId}" ${checked} onchange="toggleTask('${taskId}')">
+          <label for="${taskId}">${t}</label>
+        </div>`;
+      });
+      let scriptsHtml = '';
+      if(day.scripts){
+        day.scripts.forEach(s=>{
+          scriptsHtml += `<div class="script-box">
+            <button class="copy-btn" onclick="copyText(this)">Copiar</button>
+            <div class="lang">EN</div><div class="txt">${s.en}</div>
+            <div class="lang" style="margin-top:8px;">ES</div><div class="txt">${s.es}</div>
+          </div>`;
+        });
+      }
+      daysHtml += `<div class="day-card" id="card-${dayId}">
+        <div class="day-head" onclick="document.getElementById('card-${dayId}').classList.toggle('open')">
+          <div class="name">${day.name}</div>
+          <div class="arrow">⌄</div>
+        </div>
+        <div class="day-body">${tasksHtml}${scriptsHtml}</div>
+      </div>`;
+    });
+    panel.innerHTML = daysHtml;
+    panelsEl.appendChild(panel);
+  });
+
+  updateProgress();
+}
+
+function toggleTask(id){
+  const progress = JSON.parse(localStorage.getItem(PROGRESS_KEY) || "{}");
+  progress[id] = !progress[id];
+  localStorage.setItem(PROGRESS_KEY, JSON.stringify(progress));
+  const row = document.querySelector(`.task[data-id="${id}"]`);
+  row.classList.toggle('done', progress[id]);
+  updateProgress();
+}
+
+function updateProgress(){
+  const total = document.querySelectorAll('input[type=checkbox]').length;
+  const done = document.querySelectorAll('input[type=checkbox]:checked').length;
+  document.getElementById('progressText').textContent = `${done} / ${total} tareas`;
+  document.getElementById('progressFill').style.width = total ? (done/total*100)+'%' : '0%';
+}
+
+function copyText(btn){
+  const box = btn.closest('.script-box');
+  const txts = box.querySelectorAll('.txt');
+  const text = Array.from(txts).map(t=>t.textContent).join('\n\n');
+  navigator.clipboard.writeText(text).then(()=>{
+    const old = btn.textContent;
+    btn.textContent = '✓';
+    setTimeout(()=>{ btn.textContent = old; }, 1200);
+  });
+}
+
+if(localStorage.getItem(AUTH_KEY)==="1"){ unlock(); }
+</script>
+</body>
+</html>
